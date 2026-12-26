@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Kim to'laydi? · oqilxoja.ai</title>
+<meta name="description" content="Hamma barmog'ini ekranga qo'yadi, telefon choy pulini kim to'lashini tanlaydi.">
+<meta name="theme-color" content="#17130f">
+<meta property="og:title" content="Kim to'laydi?">
+<meta property="og:description" content="Hamma barmog'ini ekranga qo'yadi, telefon bittasini tanlaydi. Do'stlar bilan sinab ko'ring.">
+<meta property="og:image" content="https://oqilxojas-cpu.github.io/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../belgi.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#17130f;color:#f6f1e7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body{transition:background .35s}
+#yozuv{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px;pointer-events:none;z-index:2}
+h1{font-size:clamp(44px,14vw,84px);line-height:1;letter-spacing:-.03em;font-weight:800}
+p{font-size:20px;line-height:1.4;max-width:18em}
+.b{position:fixed;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;transition:transform .16s,opacity .3s}
+.b.yon{transform:scale(1.35)}
+.b.och{opacity:.12;transform:scale(.7)}
+.b.tanla{transform:scale(1.5);outline:10px solid #f6f1e7;outline-offset:8px}
+#past{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom));transition:opacity .25s}
+#past.yoq{opacity:0;pointer-events:none}
+#past a,#past button{font:inherit;font-size:14px;font-weight:700;white-space:nowrap;color:#f6f1e7;text-decoration:none;background:rgba(246,241,231,.12);border:0;border-radius:999px;padding:12px 15px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+#past a.asos{background:#ff5226;color:#17130f}
+#past a:active,#past button:active{transform:scale(.97)}
+#tepa{position:fixed;top:0;left:0;z-index:3;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;transition:opacity .25s}
+#tepa.yoq{opacity:0;pointer-events:none}
+#tepa a{color:#f6f1e7;opacity:.7;text-decoration:none;font-size:15px;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+</style>
+<body>
+<div id="tepa"><a href="../" data-havola>← oqilxoja.ai</a></div>
+<div id="yozuv"><h1>Kim to'laydi?</h1><p>Hamma bittadan barmog'ini ekranga qo'ysin va qimirlatmasin.</p></div>
+<div id="past">
+  <button type="button" id="ulash" data-havola>Do'stlarga yuborish</button>
+  <a class="asos" href="https://www.instagram.com/oqilxoja.ai/" target="_blank" rel="noopener" data-havola>Sizga ham quraymi?</a>
+</div>
+<script>
+const R=['#ff5226','#ffc531','#35c98f','#4aa8ff','#e76bd0','#a78bfa','#f97373','#9ad94c','#33d6d6','#f6f1e7'];
+const Y=document.getElementById('yozuv'),P=document.getElementById('past'),T=document.getElementById('tepa'),B=new Map();
+let holat='kut',taymer=[],rang=0;
+const sensor=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+const BOSH_MATN=sensor?"Hamma bittadan barmog'ini ekranga qo'ysin va qimirlatmasin.":"Bu o'yin telefon uchun. Shu sahifani telefonda oching va do'stlar bilan o'ynang.";
+const yoz=(h,p='')=>{Y.innerHTML='<h1>'+h+'</h1><p>'+p+'</p>'};
+const panel=k=>{P.classList.toggle('yoq',!k);T.classList.toggle('yoq',!k)};
+const toxta=()=>{taymer.forEach(clearTimeout);taymer=[]},keyin=(f,ms)=>taymer.push(setTimeout(f,ms));
+const teb=n=>navigator.vibrate&&navigator.vibrate(n);
+const tasodif=n=>{const a=new Uint32Array(1),ch=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=ch);return a[0]%n};
+function bosh(){toxta();B.forEach(e=>e.remove());B.clear();holat='kut';document.body.style.background='';yoz("Kim to'laydi?",BOSH_MATN);panel(true)}
+function sana(){toxta();if(B.size<2){if(B.size)yoz('Yana kim?','Kamida ikki kishi kerak.');return}
+ [3,2,1].forEach((s,i)=>keyin(()=>{yoz(s);teb(30)},i*800));keyin(ayla,2400)}
+function ayla(){holat='ayla';yoz('');const e=[...B.values()],g=tasodif(e.length),q=e.length*Math.ceil(10/e.length)+g;let t=0;
+ for(let i=0;i<=q;i++){t+=70+i*i*1.6;keyin(()=>{e.forEach((x,k)=>x.classList.toggle('yon',k===i%e.length));teb(12)},t)}
+ keyin(()=>{holat='tugadi';e.forEach((x,k)=>{x.classList.remove('yon');x.classList.add(k===g?'tanla':'och')});document.body.style.background=e[g].dataset.r+'55';yoz("Siz to'laysiz!","Yana o'ynash uchun qo'lingizni olib, ekranga bosing.");teb([80,60,200]);keyin(()=>panel(true),900)},t+450)}
+const joy=(e,t)=>{e.style.left=t.clientX+'px';e.style.top=t.clientY+'px'};
+const oyinchi=t=>{const e=document.createElement('div');e.className='b';e.dataset.r=e.style.background=R[rang++%R.length];joy(e,t);document.body.append(e);B.set(t.identifier,e)};
+// Tugmaga tushgan barmoq: tez bosib olinsa - tugma, ushlab turilsa - o'yinchi (o'yin o'rtasida adashib sahifadan chiqib ketmasin)
+let tugma=null;
+const tugmaTozala=()=>{if(tugma){clearTimeout(tugma.tm);tugma=null}};
+const tugmaOyinchiga=()=>{if(!tugma)return;const k=tugma;tugmaTozala();if(holat!=='kut')return;panel(false);oyinchi({identifier:k.id,clientX:k.x,clientY:k.y});sana()};
+addEventListener('touchstart',v=>{v.preventDefault();
+ const h=v.target.closest&&v.target.closest('[data-havola]'),t0=v.changedTouches[0];
+ if(h&&!tugma&&v.changedTouches.length===1&&(holat==='tugadi'||(holat==='kut'&&!B.size))){
+  tugma={id:t0.identifier,el:h,x:t0.clientX,y:t0.clientY,tm:holat==='kut'?setTimeout(tugmaOyinchiga,300):0};return}
+ if(tugma&&holat==='kut')tugmaOyinchiga();
+ if(holat==='tugadi'){if(v.touches.length===v.changedTouches.length)bosh();else return}
+ if(holat!=='kut')return;panel(false);
+ for(const t of v.changedTouches)oyinchi(t);sana()},{passive:false});
+addEventListener('touchmove',v=>{v.preventDefault();
+ for(const t of v.changedTouches){if(tugma&&tugma.id===t.identifier){tugma.x=t.clientX;tugma.y=t.clientY}
+  if(holat==='kut'){const e=B.get(t.identifier);e&&joy(e,t)}}},{passive:false});
+const ket=v=>{
+ for(const t of v.changedTouches)if(tugma&&tugma.id===t.identifier){const el=tugma.el,bekor=v.type==='touchcancel';tugmaTozala();if(!bekor)el.click();return}
+ if(holat!=='kut')return;for(const t of v.changedTouches){B.get(t.identifier)?.remove();B.delete(t.identifier)}B.size?sana():bosh()};
+addEventListener('touchend',ket);addEventListener('touchcancel',ket);
+document.getElementById('ulash').addEventListener('click',async()=>{
+ const m={title:"Kim to'laydi?",text:"Choy pulini kim to'laydi? Telefon hal qiladi 😄",url:location.href.split('?')[0]};
+ try{if(navigator.share){await navigator.share(m);return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(m.url);const b=document.getElementById('ulash'),eski=b.textContent;b.textContent='Havola nusxalandi';setTimeout(()=>b.textContent=eski,1800)}catch(e){}
+});
+bosh();
+</script>
+</body>
+</html>
