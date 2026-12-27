@@ -184,11 +184,12 @@ const rasmYukla=d=>d.t!=='r'||RK.has(d.u)?Promise.resolve():new Promise(ok=>{con
 
 /* ---------- O'yin ---------- */
 const cv=$('sahna'),cx=cv.getContext('2d');let W=0,H=0,D=1,G=0,BH=100,T={},S=null,VA=0,raf=0,oldT=0,rekord=+(xotira.ol('rasmoyin_rekord')||0);
-function tasvir(d,Hm,Wm){const m=Math.min(Hm/d.h,Wm/d.w),lw=Math.max(2.4,Math.min(8,7*m)),pad=Math.ceil(lw+3),w=d.w*m,h=d.h*m,k=[],n=d.t==='y'?3:1;
+function tasvir(d,Hm,Wm){const m=Math.min(Hm/d.h,Wm/d.w),lw=Math.max(2.4,Math.min(8,7*m)),pad=Math.ceil(lw+3),w=d.w*m,h=d.h*m,k=[],n=3;
  for(let v=0;v<n;v++){const c=document.createElement('canvas');c.width=Math.ceil((w+pad*2)*D);c.height=Math.ceil((h+pad*2)*D);const x=c.getContext('2d');x.scale(D,D);
   if(d.t==='y'){x.strokeStyle=SIYOH;x.lineWidth=lw;x.lineCap=x.lineJoin='round';const A=v?Math.max(.55,lw*.2):0;
    d.y.forEach((p,j)=>yolChiz(x,p.map((q,i)=>q*m+(A?A*Math.sin(i*.42+v*2.3+j*1.7+(i%2?1.4:0)):0)),1,pad,pad))}
-  else if(RK.has(d.u))x.drawImage(RK.get(d.u),pad,pad,w,h);
+  else if(RK.has(d.u)){const im=RK.get(d.u);if(!v)x.drawImage(im,pad,pad,w,h);
+   else for(let yy=0;yy<h;yy+=3)x.drawImage(im,0,yy/m,d.w,3/m,pad+Math.sin(yy*.075+v*2.3)*.9,pad+yy,w,3.4)}
   k.push(c)}
  return{k,w:w+pad*2,h:h+pad*2}}
 function oyinOlcham(){D=Math.min(3,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);G=Math.round(H*.7);BH=Math.min(150,Math.max(84,H*.19));
