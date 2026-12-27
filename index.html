@@ -51,6 +51,15 @@ h1{font-size:clamp(50px,15.5vw,104px);line-height:.95;letter-spacing:-.045em;fon
 .d:nth-child(3){left:78%;top:52%;background:#35c98f;animation-delay:1.6s}
 .d:nth-child(4){left:40%;top:72%;background:#4aa8ff;animation-delay:2.4s}
 @keyframes yon{0%,25%,100%{transform:scale(1)}8%,17%{transform:scale(1.32)}}
+.qogoz{background:#fffdf6;background-image:linear-gradient(#2a5bd724 0 2px,transparent 2px);background-size:100% 30px;background-position:0 14px}
+.qogoz svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.qogoz path{fill:none;stroke:#17130f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.sakr{animation:sakr 2.4s infinite cubic-bezier(.3,0,.5,1)}
+.suril{animation:suril 2.4s infinite linear}
+.aylan{transform-box:fill-box;transform-origin:center;animation:aylan 1.2s infinite ease-in-out alternate}
+@keyframes sakr{0%,30%,78%,100%{transform:translateY(0)}54%{transform:translateY(-78px)}}
+@keyframes suril{0%{transform:translateX(250px)}100%{transform:translateX(-330px)}}
+@keyframes aylan{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 .matn{padding:4px 24px 24px}
 .raqam{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--q)}
 .ilova h2{font-size:38px;line-height:1.02;letter-spacing:-.015em;font-weight:800;margin-top:6px}
@@ -71,7 +80,7 @@ h1{font-size:clamp(50px,15.5vw,104px);line-height:.95;letter-spacing:-.045em;fon
 footer{padding:30px 0 calc(34px + env(safe-area-inset-bottom));color:var(--k2);font-size:15px}
 a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .ilova:focus-visible,.taklif a:focus-visible{outline-color:var(--q)}
-@media (prefers-reduced-motion:reduce){.d,.kursor{animation:none}}
+@media (prefers-reduced-motion:reduce){.d,.kursor,.sakr,.suril,.aylan{animation:none}}
 @media (min-width:700px){.sahna{height:260px}.bosh{padding-top:70px}}
 </style>
 </head>
@@ -91,7 +100,27 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
       <p>Reels'da ko'rsatgan ilovalarim shu yerda. Bosing va o'zingiz sinab ko'ring.</p>
     </section>
 
-    <a class="ilova" href="choy/">
+    <a class="ilova" href="rasm/">
+      <div class="sahna qogoz" aria-hidden="true">
+        <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice">
+          <path d="M-40 186q60 -4 120 0t120 0 120 0 130 0" style="stroke-width:4"/>
+          <g class="suril"><path transform="translate(200 121) scale(.4)" d="M48.2 161.7Q49.3 152.5 49.2 149.5Q49.1 146.4 48.7 142Q48.2 137.5 48.3 133.4Q48.4 129.3 47.9 125.8Q47.4 122.3 48.1 118.9Q48.8 115.5 48.5 111.6Q48.2 107.6 48.5 103.1Q48.8 98.5 48.8 94.7Q48.8 90.9 48.5 87.3Q48.2 83.6 48.5 79.2Q48.7 74.7 48.8 70.7Q48.9 66.7 48.3 63.9Q47.8 61.1 48.3 57.2Q48.8 53.3 49 48.4Q49.1 43.5 48.4 40.2Q47.6 36.9 47.7 33.1Q47.7 29.2 49.4 25.9Q51 22.5 51.9 18.9Q52.8 15.3 53.5 12.6Q54.1 9.9 58.1 6.8Q62 3.7 66.9 1.9Q71.7 0 76 2.2Q80.2 4.4 83.9 7.3Q87.5 10.1 88.4 13Q89.3 15.8 90.4 19Q91.6 22.1 93.2 25.8Q94.8 29.5 93.9 33.3Q93.1 37 93.8 41Q94.4 45 93.9 48.3Q93.4 51.5 93.5 55.4Q93.5 59.2 94.4 63.7Q95.2 68.2 94.4 71.9Q93.6 75.5 94.1 79.5Q94.5 83.4 95.1 86.8Q95.7 90.1 95.4 94.9Q95.1 99.6 95.2 103.2Q95.2 106.8 94.4 110.5Q93.6 114.2 94.5 118.4Q95.4 122.5 95.1 126.4Q94.7 130.3 94.2 133.9Q93.6 137.5 94.3 141.7Q95 145.9 94.6 149.7Q94.1 153.4 93.9 157.5L93.8 161.6M47.3 105Q40.1 103.6 35.6 103.9Q31.1 104.1 27.2 103.8Q23.3 103.4 21.9 98.6Q20.4 93.8 18.5 90Q16.7 86.2 16.5 81.3Q16.3 76.4 16.9 72.8Q17.4 69.2 18 65.1Q18.5 61 20.4 59.3Q22.2 57.6 24.8 55.8Q27.3 54 28.6 55.4Q29.9 56.8 32.8 58.7Q35.7 60.6 35 64.1Q34.3 67.6 35 71.3Q35.6 74.9 35.5 79Q35.4 83 38.3 83.5Q41.2 84 44 84.6L46.7 85.1M94.6 74.2Q103.1 74.6 107.2 74.4Q111.2 74.3 115.8 73.7Q120.3 73 122.3 69Q124.2 65 125.7 60Q127.1 54.9 127.1 51.9Q127.1 48.9 126.9 44.3Q126.7 39.7 125.9 35.9Q125.1 32.1 123 30.1Q120.9 28.1 118.9 27.2Q116.9 26.2 115.6 28Q114.2 29.7 111.8 31.6Q109.3 33.5 109 37.2Q108.7 40.9 109 44Q109.2 47.1 109.8 50.5Q110.4 53.8 106.7 53.7Q103 53.5 98.7 54.3L94.3 55.1M61.1 28.3Q63.3 32 64.6 32.6L65.8 33.1M79.6 47.8Q82.8 45.4 83.5 44.7L84.2 43.9M61.9 75.1Q66.2 77.7 68.1 78.2L69.9 78.7M78.5 100.6Q82.7 98.6 84.1 98.4L85.5 98.1M61.9 128.2Q64.9 129.3 66.8 129.8L68.6 130.3M0 161.7Q8.8 161 12.8 161.4Q16.8 161.8 20.9 162Q25 162.2 28.4 161.8Q31.8 161.3 35.8 160.8Q39.7 160.2 44.2 161.1Q48.6 162.1 52.5 161.3Q56.4 160.4 59.8 161Q63.2 161.5 67.4 161.4Q71.5 161.2 75.8 161.4Q80 161.5 84.2 161.9Q88.4 162.2 91.4 161.6Q94.4 161 98.7 160.7Q103 160.4 107 160.6Q111 160.8 114.7 161Q118.3 161.1 123.1 161.1Q127.9 161 131.3 161.4Q134.6 161.7 138.3 161.9L141.9 162" style="stroke-width:12"/></g>
+          <g class="aylan"><path transform="translate(292 26) scale(.36)" d="M53.6 0Q65 2.4 71.5 4.8Q77.9 7.2 82.5 11.7Q87.1 16.1 90.9 20.8Q94.6 25.4 97.3 30.9Q99.9 36.4 101.2 41.6Q102.4 46.8 102.7 53.1Q103 59.4 102.6 64.6Q102.2 69.7 100 75.3Q97.7 80.8 94.8 85.8Q91.9 90.8 87.8 96.2Q83.6 101.6 78.9 105Q74.3 108.4 68.7 110.5Q63.1 112.5 56.1 112.8Q49.1 113 43.1 112.4Q37 111.8 31.3 109.3Q25.6 106.8 20.9 102.5Q16.2 98.2 12.4 93.7Q8.5 89.2 6.6 83.6Q4.7 78 2.9 72.2Q1 66.3 0.5 60.8Q0 55.3 0.6 49.5Q1.2 43.6 3.1 38.1Q5 32.5 7.6 27.1Q10.1 21.6 14.7 16.9Q19.2 12.2 24 9.1Q28.8 5.9 34.5 4Q40.1 2 46.4 1.4Q52.7 0.7 59.3 1.4Q65.8 2 71.4 4.8L76.9 7.6M51.1 29.6Q53.1 34.7 54.9 38.8Q56.7 42.9 57.9 45.8Q59.1 48.6 63 49Q66.9 49.3 70 49.5Q73 49.7 76.9 50Q80.8 50.2 77.4 52.3Q73.9 54.3 72 56.1Q70.1 57.8 66.7 60.8Q63.3 63.8 64 66.6Q64.7 69.3 66.2 73.2Q67.6 77.1 68.7 80Q69.7 82.9 66.8 81.5Q63.9 80 60.9 77.5Q57.8 74.9 54.4 72.9Q51 70.9 48.5 73.4Q46 75.9 43.3 77.5Q40.5 79.1 37.3 80.9Q34.1 82.8 34.6 79.9Q35 76.9 36 73.1Q36.9 69.2 38.2 66.6Q39.5 64 37.1 60.7Q34.7 57.4 31.5 55.9Q28.2 54.4 26.1 52.2Q23.9 49.9 26.6 49.2Q29.3 48.5 32.7 48.5Q36.1 48.5 40.4 48.8Q44.6 49 45.4 45.5Q46.1 41.9 47.8 39Q49.4 36.1 50.9 32.2L52.4 28.3" style="stroke-width:13"/></g>
+          <g class="sakr"><path transform="translate(96 74) scale(.43)" d="M97.8 63.3Q96.8 74.6 95.6 79.3Q94.3 84 91.4 88.4Q88.4 92.8 84 96.1Q79.6 99.3 75 101.4Q70.4 103.5 64.7 104.8Q59 106 54.1 105.3Q49.2 104.6 43.6 102.8Q38 101 34.3 98.9Q30.5 96.7 26.6 93.4Q22.7 90 19.4 86Q16.1 82 14.4 77.3Q12.7 72.5 11 68.1Q9.3 63.7 10 58.1Q10.6 52.4 11.9 48.2Q13.1 44 16.3 38.8Q19.4 33.6 23.7 30.9Q28 28.2 32.8 26Q37.5 23.7 42.6 22.8Q47.7 21.8 53.7 22.5Q59.7 23.2 64.2 24.1Q68.6 25 73.4 28.3Q78.3 31.5 81.9 34.8Q85.6 38 88.7 41.4Q91.8 44.8 93.5 49.4Q95.2 54 96.1 59.2Q97 64.4 97.6 69Q98.2 73.6 96.7 78.3L95.1 83M38.3 52.6Q38.5 57 38.7 59.7L38.9 62.4M67.8 52.5Q69.5 56.4 69.6 59L69.6 61.6M31.3 74.6Q35.9 82.3 38.5 84.8Q41 87.3 44.8 88.1Q48.5 88.8 51.7 89.3Q54.8 89.7 58 88.8Q61.1 87.9 64.6 87.3Q68.1 86.7 70.7 83.2Q73.3 79.7 75.7 77.7L78 75.7M34.5 24.7Q31.3 19.1 30.5 15.5Q29.6 11.9 28.1 8.8L26.5 5.7M53.4 21.6Q54.4 14.5 54.1 10.2Q53.8 5.9 54.9 3L55.9 0M74.4 25.3Q78.6 16.4 80.8 11.5L82.9 6.6M53.3 104.7Q54.4 114.8 53.7 118.9Q53 123 53 127.3Q52.9 131.6 53 134.9Q53 138.1 52.4 142.4Q51.8 146.6 52.3 151.1Q52.8 155.6 53 159.8Q53.2 164 52.9 169Q52.6 173.9 52.4 177.9Q52.1 181.8 51.7 185.9L51.2 189.9M52.9 127Q46.6 131.6 44.2 133.6Q41.7 135.5 38.5 137.6Q35.2 139.6 32.6 141.2Q29.9 142.8 27.3 145.8Q24.7 148.8 21.8 150.8Q18.9 152.7 15.9 155.2Q12.8 157.7 10.2 159.2L7.6 160.7M53.1 127.3Q60.6 124.3 65.6 122.5Q70.5 120.7 73.9 119.5Q77.2 118.3 80.9 116.2Q84.6 114.1 86.9 111.6Q89.3 109.1 92.3 107.2Q95.3 105.2 99.1 103.6L102.8 102M52 189.4Q48.3 196.7 46.8 199.8Q45.2 202.9 43.5 207.4Q41.7 211.8 39.1 215.4Q36.4 219 35.2 222.5Q33.9 225.9 31.8 229.6Q29.6 233.2 29.1 236.7Q28.5 240.1 26.1 242.7Q23.7 245.3 22.3 249Q20.8 252.7 19.9 256.5Q19 260.2 13.9 259.8Q8.8 259.4 4.4 260.1L0 260.8M53 189.2Q54.6 196.7 57.4 200.7Q60.1 204.7 61 208.1Q61.8 211.4 64.3 215.3Q66.8 219.2 68.4 222.3Q69.9 225.3 71.2 229.3Q72.4 233.3 74.5 235.9Q76.6 238.4 78.1 242.1Q79.6 245.7 81.3 249.6Q83 253.5 84 256.6Q84.9 259.7 90.3 260.3Q95.7 260.8 100.1 260.3L104.5 259.8" style="stroke-width:12"/></g>
+        </svg>
+      </div>
+      <div class="matn" style="padding-top:18px">
+        <div class="raqam">02</div>
+        <h2>Rasmim o'yin</h2>
+        <p>Qahramonni o'zingiz chizing — u shu zahoti o'yinda yuguradi. Qog'ozdagi rasmni suratga olsangiz ham bo'ladi.</p>
+        <div class="past">
+          <span class="kim">1 kishi · telefonda o'ynaladi</span>
+          <span class="tugma">O'ynash →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="ilova" href="choy/" style="margin-top:14px">
       <div class="sahna" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
       <div class="matn">
         <div class="raqam">01</div>
@@ -104,7 +133,7 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
       </div>
     </a>
 
-    <div class="keyingi"><b>02</b> — keyingi ilova tayyorlanmoqda. Chiqishi bilan shu yerda bo'ladi.</div>
+    <div class="keyingi"><b>03</b> — keyingi ilova tayyorlanmoqda. Chiqishi bilan shu yerda bo'ladi.</div>
 
     <section class="taklif">
       <h2>G'oyangiz bormi?</h2>
