@@ -1,9 +1,11 @@
 // Mashinalar: kuzov (kuzov.js) + g'ildirak, oyna, relslar. Old tomoni -Z.
 import * as THREE from 'three';
 import { bolak, mat, quti, qosh, tekstura, tasodif, lerp } from './dunyo.js';
-import { andoza, kuzovGeo, chizma, boyoq, chiroq } from './kuzov.js';
+import { andoza, kuzovGeo, chizma, boyoq, chiroq as chiroqK } from './kuzov.js';
+import { haqiqiy, chiroqH, modelYukla } from './haqiqiy.js';
 import { MODEL } from './modellar.js';
-export { chiroq };
+export { modelYukla };
+export const chiroq = (a, b, c) => { chiroqK(a, b, c); chiroqH(a, b, c); };
 const { sin, cos, PI, max } = Math, qora = '#0e0f11';
 
 /* ---------- G'ildirak (radiusi 1 ga nisbatan emas, metrda) ---------- */
@@ -55,5 +57,5 @@ export function mashina(tur, rang, raq = 0, men = false) {
   const kz = mesh(q.g, bo.boy); if (a.siljish) kz.position.z = a.siljish; B.add(kz); for (const [g, m, s] of q.qism) { const e = mesh(g, m === 'toza' ? bo.toza : m === 'rang' ? bo.rang : m, s !== 0); B.add(e); }
   G.add(B); const gl = [], sj = a.siljish || 0, L = a.jamiL || a.L;
   for (const x of [a.xf, a.orqaX || a.xr]) for (const y of [-1, 1]) { const Sg = new THREE.Group(), Wg = new THREE.Group(); Wg.add(mesh(q.gil.rez, M.rez), mesh(q.gil.disk, M.disk, false)); Sg.position.set(y * (a.W / 2 - a.gen / 2 - .022), a.R, x - a.L / 2 + sj); Sg.add(Wg); G.add(Sg); gl.push({ S: Sg, W: Wg, old: x === a.xf }); }
-  const s = new THREE.Mesh(gSoya, M.soya); s.scale.set(a.W * 1.3, 1, L * 1.12); s.position.y = .075; s.renderOrder = 2; G.add(s); return { G, B, gl, R: a.R, soya: s, tur };
+  const s = new THREE.Mesh(gSoya, M.soya); s.scale.set(a.W * 1.3, 1, L * 1.12); s.position.y = .075; s.renderOrder = 2; G.add(s); return haqiqiy({ G, B, gl, R: a.R, soya: s, tur }, rang, men);
 }
