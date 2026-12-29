@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 import { bolak, mat, quti, qosh, tekstura, tasodif, lerp } from './dunyo.js';
 import { andoza, kuzovGeo, chizma, boyoq, chiroq as chiroqK } from './kuzov.js';
-import { haqiqiy, chiroqH, modelYukla } from './haqiqiy.js';
+import { haqiqiy, chiroqH, modelYukla, batafsil } from './haqiqiy.js';
 import { MODEL } from './modellar.js';
-export { modelYukla };
+export { modelYukla, batafsil };
 export const chiroq = (a, b, c) => { chiroqK(a, b, c); chiroqH(a, b, c); };
 const { sin, cos, PI, max } = Math, qora = '#0e0f11';
 
@@ -26,6 +26,7 @@ function gildirak(R, en, tur) {
 
 const andozalar = {}; for (const k in MODEL) andozalar[k] = andoza(MODEL[k]);
 export const OLCH = Object.fromEntries(Object.entries(MODEL).map(([k, o]) => [k, { w: o.W, l: o.jamiL || o.L, h: Math.max(...o.tepa.map(p => p[1])) }]));
+OLCH.onix.l = 4.163; // modeli xetchbek
 export const M = {};
 let gCh, gKich, gSoya;
 export function tayyorla() {

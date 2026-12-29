@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Quvur } from './quvur.js';
 import { Dunyo, HOLAT, VAQT, X1, Y, egrilik, nuqta, qoy, lerp, qis, YARIM, tekstura } from './dunyo.js';
 import { Ovoz } from './ovoz.js';
-import { mashina, tayyorla, tarvuzGeo, chiroq, OLCH, M, modelYukla } from './mashina.js';
+import { mashina, tayyorla, tarvuzGeo, chiroq, OLCH, M, modelYukla, batafsil } from './mashina.js';
 
 const $ = i => document.getElementById(i), PI = Math.PI, { abs, min, max, sin, cos, exp, random } = Math;
 const MOBIL = matchMedia('(pointer:coarse)').matches && min(screen.width, screen.height) < 900;
@@ -63,9 +63,9 @@ tayyorla(); const dunyo = new Dunyo(sahna, rd, MOBIL);
 const chir = new THREE.SpotLight('#fff0d0', 0, 110, .62, .8, 1.05);
 // tanlanadigan mashinalar
 const GARAJ = [['cobalt', 'Cobalt', '#eceae4'], ['gentra', 'Gentra', '#1c3f6e'], ['nexia3', 'Nexia 3', '#8e1b1b'], ['spark', 'Spark', '#2f6fa8'], ['onix', 'Onix', '#b3202a'], ['malibu', 'Malibu', '#16181b'], ['tracker', 'Tracker', '#5b6067'], ['captiva', 'Captiva', '#16181b'], ['damas', 'Damas', '#eceae4'], ['nexia', 'Nexia 2', '#c4c8cc'], ['matiz', 'Matiz', '#c8b514']];
-let TAN = max(0, GARAJ.findIndex(g => g[0] === xotira.ol('rul3d_mashina'))), MEN = null, EN = OLCH.cobalt; const garaj = [];
+let TAYYOR3D = false, TAN = max(0, GARAJ.findIndex(g => g[0] === xotira.ol('rul3d_mashina'))), MEN = null, EN = OLCH.cobalt; const garaj = [];
 const menYasa = i => garaj[i] || (garaj[i] = mashina(GARAJ[i][0], GARAJ[i][2], 0, true));
-function mashinaTanla(i) { TAN = (i + GARAJ.length) % GARAJ.length; if (MEN) sahna.remove(MEN.G); MEN = menYasa(TAN); EN = OLCH[GARAJ[TAN][0]]; sahna.add(MEN.G); chir.position.set(0, .75, -EN.l / 2 + .1); MEN.G.add(chir, chir.target); $('mnom').textContent = GARAJ[TAN][1]; xotira.qoy('rul3d_mashina', GARAJ[TAN][0]); }
+function mashinaTanla(i) { TAN = (i + GARAJ.length) % GARAJ.length; if (MEN) sahna.remove(MEN.G); MEN = menYasa(TAN); EN = OLCH[GARAJ[TAN][0]]; sahna.add(MEN.G); chir.position.set(0, .75, -EN.l / 2 + .1); MEN.G.add(chir, chir.target); $('mnom').textContent = GARAJ[TAN][1]; xotira.qoy('rul3d_mashina', GARAJ[TAN][0]); if (TAYYOR3D) batafsil(GARAJ[TAN][0]); }
 chir.target.position.set(0, -.6, -26); mashinaTanla(TAN);
 
 // zarrachalar: chang, uchqun, tutun
@@ -198,7 +198,7 @@ async function boshla() {
   // hamma narsani bir marta ko'rinmas holda chizib qo'yamiz: o'yin paytida birinchi ko'rinishda qotmasin
   const isit = []; let i = 0; for (const t in RANG) for (const _ of new Set(RANG[t])) { const m = mashOl(t); isit.push(m); qoy(m.G, DEMO + 12 + (i % 9) * 6, (i % 3 - 1) * QATOR, .05); i++; } isit.push(...GARAJ.map((_, j) => { const m = menYasa(j); m.garaj = 1; if (m !== MEN) { sahna.add(m.G); qoy(m.G, DEMO + 20 + j * 6, 8, .05); } return m; }));
   const th = tarOl(); qoy(th.G, DEMO + 8, 0, .05); tarS.forEach(t => { t.m.visible = true; t.m.position.copy(th.G.position); }); chang.qosh(k.x, k.y, k.z, 0, 0, 0, .01, .1, [0, 0, 0], .01); uchqun.qosh(k.x, k.y, k.z, 0, 0, 0, .01, .1, [0, 0, 0], .01); const madan = []; sahna.traverse(e => { if (e.frustumCulled && (e.isMesh || e.isLine || e.isPoints)) { e.frustumCulled = false; madan.push(e); } }); rd.compile(sahna, kam); chiz(.001, .001); madan.forEach(e => { e.frustumCulled = true; });
-  for (const m of isit) if (!m.garaj) mashQ(m); else if (m !== MEN) sahna.remove(m.G); th.band = th.G.visible = false; tarS.forEach(t => { t.m.visible = false; }); isit.length = 0; kbirinchi = true; document.body.classList.add('tayyor'); modelYukla(); setTimeout(ovozOl, 600); requestAnimationFrame(halqa);
+  for (const m of isit) if (!m.garaj) mashQ(m); else if (m !== MEN) sahna.remove(m.G); th.band = th.G.visible = false; tarS.forEach(t => { t.m.visible = false; }); isit.length = 0; kbirinchi = true; document.body.classList.add('tayyor'); TAYYOR3D = true; modelYukla(GARAJ[TAN][0]); setTimeout(ovozOl, 600); requestAnimationFrame(halqa);
 }
 boshla();
 window.OYIN = { kadr, holat: () => S, oyna: () => ({ rejim, DPR, chaqiriq: rd.info.render.calls, uch: rd.info.render.triangles }), qoyMas: m => { S.mas = m; S.m500 = (Math.floor(m / 500) + 1) * 500; S.n.forEach(o => mashQ(o.m)); S.n = []; dunyo.yangila(m, kam, 0, 0, true); kbirinchi = true; }, toxta: b => { TOXTA = b; }, dpr: v => { DPR = v; olcham(); kut = 1e9; }, HOLAT, Ovoz, voqea, qat: (w, h) => { QAT = [w, h]; DPR = 1; olcham(); kut = 1e9; }, yoz: () => (YOZ = []), rul: x => { tugma = x; BARMOQ = true; }, tur: (o, t) => { mashQ(o.m); o.tur = t; o.v = TUR[t].v; o.m = mashOl(t); o.yq = o.gk = undefined; }, tanla: mashinaTanla, korik(l, kat = 1.2, ba = 1.9) { // sinov: mashinalarni 4 tomondan yonma-yon chizadi
