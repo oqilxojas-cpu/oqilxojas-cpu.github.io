@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tarvuz yo'li 3D · oqilxoja.ai</title>
+<meta name="description" content="Realistik 3D poyga: telefon rul bo'ladi, yo'lda tarvuz ortilgan mashinadan ehtiyot bo'ling.">
+<meta property="og:title" content="Tarvuz yo'li">
+<meta property="og:description" content="11 ta GM mashinasi, 3D yo'l. Telefon rul bo'ladi.">
+<meta property="og:image" content="https://oqilxojas-cpu.github.io/rul3d/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../belgi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--q:#ff5226;--o:#f8f3e9;--k:#14110f;--chet:clamp(20px,5vw,72px);--ravon:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--k);color:var(--o);font-family:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--q);outline-offset:3px}
+#sahna{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;opacity:0;transition:opacity .9s}
+.tayyor #sahna{opacity:1}
+#yuklash{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;font-size:18px;transition:opacity .5s;pointer-events:none}
+.tayyor #yuklash{opacity:0}
+.burchak{position:fixed;top:calc(12px + env(safe-area-inset-top));z-index:5;background:#14110f80;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;transition:opacity .25s}
+#orqa{left:12px}#tovushb{right:12px}
+[data-rejim=oyin] .burchak{opacity:0;pointer-events:none}
+
+#kir{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding:80px var(--chet) calc(var(--chet) + env(safe-area-inset-bottom));background:linear-gradient(0deg,#14110fc4,#14110f40 38%,#14110f00 60%);transition:opacity .45s,visibility .45s}
+body:not([data-rejim=kirish]) #kir{opacity:0;visibility:hidden}
+#kir h1{font-size:clamp(46px,9vw,124px);line-height:.9;letter-spacing:-.035em;font-weight:800}
+#kir p{font-size:clamp(16px,1.5vw,20px);line-height:1.4;max-width:30em;color:#f8f3e9e0}
+#kir>*{transform:translateY(26px);opacity:0;transition:transform .9s var(--ravon),opacity .7s}
+.tayyor #kir>*{transform:none;opacity:1}
+.tayyor #kir>:nth-child(2){transition-delay:.12s}.tayyor #kir>:nth-child(n+3){transition-delay:.22s}
+#garaj{display:flex;align-items:center;gap:6px}#garaj button{width:48px;height:48px;border:0;border-radius:10px;background:#14110f99;font-size:22px;font-weight:700}#garaj button:hover{background:#14110fd9}#garaj b{min-width:5.2em;text-align:center;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.asos{background:var(--q);color:var(--k);border:0;border-radius:12px;padding:16px 34px;min-height:58px;font-weight:800;font-size:21px;transition:background .2s,transform .2s var(--ravon)}
+.asos:hover{background:#ff6d47}.asos:active{transform:scale(.97)}
+.asos:disabled{opacity:.6}
+.qator{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+.havola{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-size:16px;min-height:44px;padding:0 4px;font-weight:700}
+#yrek0{font-weight:700;font-variant-numeric:tabular-nums}
+#sozlash{width:100%;max-width:420px;background:#14110fb3;border-radius:14px;padding:12px 16px}
+.sur{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;min-height:44px}
+.sur input[type=range]{flex:1;min-width:0;accent-color:var(--q)}.sur input[type=checkbox]{width:22px;height:22px;accent-color:var(--q)}
+#xato{max-width:420px;background:var(--o);color:var(--k);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.35;font-weight:700}
+#xato .havola{display:block;padding:0;margin-bottom:-8px}
+
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:0 1px 10px #0009}
+#hud.kor{opacity:1}
+.masofa{position:absolute;top:calc(18px + env(safe-area-inset-top));left:var(--chet);font-weight:800;font-size:clamp(44px,6.4vw,84px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.masofa small{font-size:.38em;letter-spacing:0;margin-left:.15em}
+.tarv{position:absolute;top:calc(24px + env(safe-area-inset-top));right:var(--chet);display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.tarv svg{width:1.15em;height:1.15em;filter:drop-shadow(0 1px 5px #0008)}
+.tarv.ur{animation:ur .45s var(--ravon)}
+.tezlik{position:absolute;right:var(--chet);bottom:calc(24px + env(safe-area-inset-bottom));width:clamp(112px,12vw,164px);aspect-ratio:1}
+.tezlik svg{position:absolute;inset:0;transform:rotate(135deg);overflow:visible}
+.tezlik circle{fill:none;stroke-width:7;stroke-linecap:round}
+.tezlik .yer{stroke:#14110f70}#yoy{stroke:var(--q);stroke-dasharray:100 400;stroke-dashoffset:100;transition:stroke-dashoffset .15s linear}
+.tezlik div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;font-size:clamp(34px,3.7vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.tezlik span{display:block;font-size:14px;font-weight:700;margin-top:3px}
+#rulk{position:fixed;z-index:2;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:190px;height:6px;margin-left:-95px;border-radius:3px;background:#f8f3e959;pointer-events:none;opacity:0;transition:opacity .3s}
+[data-rejim=oyin] #rulk{opacity:1}
+#nuq{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--q);box-shadow:0 1px 6px #0008}
+#ustida{position:fixed;inset:0;z-index:2;pointer-events:none;display:none;flex-direction:column;align-items:center;padding-top:17vh;gap:6px;text-align:center;text-shadow:0 2px 22px #0008}
+[data-rejim=oyin] #ustida{display:flex}
+#sanoq{font-weight:800;font-size:clamp(110px,25vh,240px);line-height:.95;letter-spacing:-.04em;opacity:0;min-height:.95em}
+#sanoq.ur{animation:sanoq .8s var(--ravon) both}
+#korsatma{font-weight:700;font-size:clamp(17px,2vw,24px);padding:0 24px}
+#yozuv{position:fixed;z-index:2;top:27vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:clamp(34px,5vw,68px);letter-spacing:-.03em;white-space:nowrap;opacity:0;pointer-events:none;text-shadow:0 2px 18px #000a}
+#yozuv.kor{animation:yozuv 1.25s var(--ravon) both}#yozuv.zor{color:#ffd25e}
+@keyframes ur{30%{transform:scale(1.35)}}
+@keyframes sanoq{0%{opacity:0;transform:scale(1.9);filter:blur(12px)}25%{opacity:1;transform:scale(1);filter:none}75%{opacity:1;transform:scale(.96)}100%{opacity:0;transform:scale(.8)}}
+@keyframes yozuv{0%{opacity:0;transform:translateX(-50%) translateY(30px) scale(.8)}22%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateY(-26px)}}
+
+#yakun{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:80px var(--chet) calc(var(--chet) + env(safe-area-inset-bottom));background:linear-gradient(0deg,#14110ff0,#14110fa6 55%,#14110f26);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow-y:auto}
+#yakun.kor{opacity:1;visibility:visible}
+#yakun h2{font-size:clamp(24px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+#ymas{font-size:clamp(76px,15vw,190px);font-weight:800;letter-spacing:-.045em;line-height:.84;font-variant-numeric:tabular-nums;color:var(--q)}
+dl{display:flex;gap:12px 36px;flex-wrap:wrap}dt{font-size:15px;color:#f8f3e9c4}dd{margin:0;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+#xabar{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--o);color:var(--k);font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;max-width:88vw;text-align:center;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+#xabar.kor{opacity:1}
+@media(max-height:480px){#kir,#yakun{gap:9px;padding-top:56px;padding-bottom:16px}#kir h1{font-size:44px}#ymas{font-size:72px}#ustida{padding-top:8vh}.tezlik{width:92px}.tezlik div{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#sanoq.ur,#yozuv.kor{animation:none!important;opacity:1}}
+</style>
+</head>
+<body data-rejim="kirish">
+<canvas id="sahna" aria-label="3D poyga o'yini"></canvas>
+<div id="yuklash">Yo'l tayyorlanmoqda…</div>
+<a class="burchak" id="orqa" href="../">← oqilxoja.ai</a>
+<button class="burchak" id="tovushb" type="button">Ovoz: bor</button>
+<section id="kir">
+  <h1>Tarvuz yo'li</h1>
+  <p id="tush">Telefonni ikki qo'llab ushlang va rul kabi buring: mashina o'sha tomonga buriladi.</p>
+  <div id="sozlash" hidden>
+    <label class="sur">Sezgirlik <input type="range" id="sez" min="14" max="50" step="1"></label>
+    <label class="sur"><input type="checkbox" id="tes"> Teskari burilsa, belgilang</label>
+  </div>
+  <div id="garaj"><button type="button" id="molda" aria-label="Oldingi mashina">←</button><b id="mnom" aria-live="polite">Cobalt</b><button type="button" id="mkey" aria-label="Keyingi mashina">→</button></div>
+  <div id="xato" role="alert" hidden><span id="xatom"></span><button class="havola" id="nusxa" type="button">Havolani nusxalash</button></div>
+  <div class="qator">
+    <button class="asos" id="bosh" type="button">Rulni yoqish</button>
+    <button class="havola" id="barmoq" type="button">Barmoq bilan haydash</button>
+    <span id="yrek0"></span>
+  </div>
+</section>
+<div id="hud">
+  <div class="masofa"><span id="hmas">0</span><small>m</small></div>
+  <div class="tarv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 14a17 17 0 0 0 34 0z" fill="#3f8f3c"/><path d="M6 14a14 14 0 0 0 28 0z" fill="#eaf3d2"/><path d="M8 14a12 12 0 0 0 24 0z" fill="#ef4136"/><path d="M15 17v3M20 19v3M25 17v3" stroke="#1c0f0c" stroke-width="2" stroke-linecap="round"/></svg><span id="htar">0</span></div>
+  <div class="tezlik"><svg viewBox="0 0 100 100"><circle class="yer" cx="50" cy="50" r="46" pathLength="133.33" stroke-dasharray="100 400"/><circle id="yoy" cx="50" cy="50" r="46" pathLength="133.33"/></svg><div><b id="hkm">0</b><span>km/soat</span></div></div>
+</div>
+<div id="ustida"><div id="sanoq"></div><div id="korsatma"></div></div>
+<div id="yozuv" role="status"></div>
+<div id="rulk"><div id="nuq"></div></div>
+<section id="yakun">
+  <h2 id="ysar">Urildingiz!</h2>
+  <div id="ymas">0 m</div>
+  <dl><div><dt>Rekord</dt><dd id="yrek">0 m</dd></div><div><dt>Tarvuz</dt><dd id="ytar">0</dd></div><div><dt>Xavfli quvish</dt><dd id="yzor">0</dd></div></dl>
+  <div class="qator">
+    <button class="asos" id="yana" type="button">Yana haydash</button>
+    <button class="havola" id="ulash" type="button">Do'stlarga yuborish</button>
+    <button class="havola" id="ysoz" type="button">Boshiga qaytish</button>
+    <a class="havola" style="display:inline-flex;align-items:center" href="https://www.instagram.com/oqilxoja.ai/" target="_blank" rel="noopener">Sizga ham shunday ilova quraymi?</a>
+  </div>
+</section>
+<div id="xabar" role="status"></div>
+<script src="oyin.js?v=261229125418"></script>
+</body>
+</html>
